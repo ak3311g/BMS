@@ -2,13 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEditor;
 
 public class RayCastScript : MonoBehaviour
 {
     public TMP_Text coordinateText;
-    public Material selected;
-    public Material notSelected;
-    private Renderer last;
+    public Material hoverMaterial;
+    public Material normalMaterial;
+    public Material blockedMaterial;
+    private Renderer lastRenderer;
+
+    public ObstacleData obstacleData;
 
     // Update is called once per frame
     void Update()
@@ -21,33 +25,49 @@ public class RayCastScript : MonoBehaviour
         BlockProperties blockProps = hit.collider.gameObject.GetComponent<BlockProperties>();
 
         if(blockProps != null){
-            float i = blockProps.unitPosition.unitPositionx;
-            float j = blockProps.unitPosition.unitPositiony;
+            int i = Mathf.RoundToInt(blockProps.unitPosition.unitPositionx);
+            int j = Mathf.RoundToInt(blockProps.unitPosition.unitPositiony);
 
             coordinateText.text = $"X:{i}, Y:{j}";
 
             Renderer lRend = hit.collider.gameObject.GetComponent<Renderer>();
             if(lRend != null){
-                if(last != null && last != lRend){
-                    last.material = notSelected;
+                if(lastRenderer != null && lastRenderer != lRend){
+                    lastRenderer.material = normalMaterial;
                 }
 
-                if(last != lRend){
-                    notSelected = lRend.material;
-                    lRend.material = selected;
-                    last = lRend;
+                if(lastRenderer != lRend){
+                    normalMaterial = lRend.material;
+                    lRend.material = hoverMaterial;
+                    lastRenderer = lRend;
                 }
             }
 
-            
+                if (Input.GetMouseButtonDown(0))
+                {
+                    int index = i * 10 + j;
+                    obstacleData.obstacles[index] = !obstacleData.obstacles[index];
+
+                    lRend.material = obstacleData.obstacles[index] ? blockedMaterial : normalMaterial;
+            }
         }
     }
     else{
-        if (last != null)
-            {
-                last.material = notSelected;
-                last = null;
-            }
+        if (lastRenderer != null)
+    {
+        BlockProperties blockProps = lastRenderer.GetComponent<BlockProperties>();
+        int i = Mathf.RoundToInt(blockProps.unitPosition.unitPositionx);
+        int j = Mathf.RoundToInt(blockProps.unitPosition.unitPositiony);
+        int index = i * 10 + j;
+
+        // Only revert if it's NOT blocked
+        if (!obstacleData.obstacles[index])
+        {
+            lastRenderer.material = normalMaterial;
+        }
+
+        lastRenderer = null;
+    }
 
             coordinateText.text = "";
     }

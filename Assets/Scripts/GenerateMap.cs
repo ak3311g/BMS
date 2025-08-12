@@ -6,6 +6,7 @@ public class GenerateMap : MonoBehaviour
 { 
     public GameObject gameObjectCube;
     private GameObject mapArena;
+    public GameObject[,] gridTiles = new GameObject[10, 10];
 
     void Awake(){
         mapArena = GameObject.Find("GameArena");
@@ -21,6 +22,7 @@ public class GenerateMap : MonoBehaviour
                 
                 GameObject cube = Instantiate(gameObjectCube, position, rotation) as GameObject;
                 cube.transform.parent = mapArena.transform;
+                gridTiles[i,j] = cube;
 
                 // Change more properties here, for example:
                 BlockProperties blockProps = cube.GetComponent<BlockProperties>();

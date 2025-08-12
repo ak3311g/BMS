@@ -224,6 +224,53 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &352004525
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 352004527}
+  - component: {fileID: 352004526}
+  m_Layer: 0
+  m_Name: ObstacleManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &352004526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 352004525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eeaa774d7676d174aafd85341e29f513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  obstacleData: {fileID: 11400000, guid: 7c3e7a4dbbc98d3409e1c3c450c72300, type: 2}
+  generateMap: {fileID: 646883368}
+  tileSize: 1
+--- !u!4 &352004527
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 352004525}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.812159, y: 12.484057, z: 3.2975783}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &646883366
 GameObject:
   m_ObjectHideFlags: 0
@@ -469,8 +516,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coordinateText: {fileID: 1598224086}
-  selected: {fileID: 2100000, guid: 002ab95b51c0efc4e8eeebeca124fba9, type: 2}
-  notSelected: {fileID: 2100000, guid: 8057c5f0041dacc47ba4dc7ba91d45a7, type: 2}
+  hoverMaterial: {fileID: 0}
+  normalMaterial: {fileID: 0}
+  blockedMaterial: {fileID: 2100000, guid: 68ffe69c6df31984383a502448c1b9b9, type: 2}
+  obstacleData: {fileID: 11400000, guid: 7c3e7a4dbbc98d3409e1c3c450c72300, type: 2}
 --- !u!1 &1598224084
 GameObject:
   m_ObjectHideFlags: 0
@@ -613,3 +662,4 @@ SceneRoots:
   - {fileID: 705507995}
   - {fileID: 646883367}
   - {fileID: 103598379}
+  - {fileID: 352004527}
